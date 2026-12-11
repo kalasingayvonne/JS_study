@@ -214,6 +214,84 @@ property => key + value
 1.Arrays -slide 72 & 73
 2.Objects - slide 78 & 79
 
+Assignment 2: Extract Subarray
+Given an array “sourceArray”, extract a subarray “extractedArray” from index 2 to index 4 using the .slice() method. Then, modify the extractedArray by replacing its elements with 'x', 'y', and 'z' using the .splice() method. Finally, display both the sourceArray and the modified extractedArray.
+
+
+5. Reverse 987 to 789 without using an inbuilt -method or Assigning 789 manually.
+my_arr= [23, “Jane”, 560, [“Lesson”, “Maths”, {“currency” : “KES”}], 987, 76,”John”]
+Displa
+
+
+
+*LOOPS*
+-> A block of code that executes repeatedly as long as a specified condition is met
+-> eliminate redundancy in code 
+*Types of Loops*
+1.for loop - used when we know the no of iterations
+2.while loop - loops as long as the condition is met
+
+*for loop syntax*
+for(initialization; condition; update){
+    //block of code to be executed repeatedly
+}
+
+*initialization* - defines the starting point of your loop
+*condition* - specifies the condition to be met
+       -> as long the condition is met , the loop keeps executing
+*update* -> increment / decrement after each iteration / loop (++ / --)
+
+
+*Nested Loops*
+-> A loop within a loop
+-> for each iteration of the outer loop, the inner loop must execute exhaustively
+before going back to the outer loop
+
+
+*task on loops*
+1.slide 82
+2.Write a program that calculates the total stock in a company from the array/list below if we know that the stock is the last digit in every array/list.
+let prods = [[‘omo’,’30kshs’,’300’], [‘milk’,’50kshs’,’200’],[‘bread’,’45kshs’,’359’], [‘coffee’,’5kshs’,’79’]]
+
+
+Using the link HERE , copy the array of JSON objects containing countries with their populations. Display in an object showing how many countries have population between 0 - 50m, 51m - 100m, > 100m as the keys
+e.g pops = { “0-50m” : 216, “51-100m” : 16, ” >100m” : 13 }
+
+
+*while loops*
+-> Only concerns its iteration scheme with the condition specified
+-> uses the while keyword
+
+
+
+*FUNCTIONS*
+-> A reusable block of code meant to execute a specific task
+
+*why use functions?*
+1.Reusability - use parameters
+2.Modularity
+2.Modularity - breaking a large code base into smaller parts
+3.Code organization & Maintainability
+4.Better debugging
+5.Better scaling
+@@ -318,4 +318,15 @@
+
+*Functions Task*
+on slide 83 -> intermediate questions
+do the following: 1,2,4,7 -> using functions
+do the following: 1,2,4,7 -> using functions
+
+*return* -> returns the intended result and signifies the end of a function
+*arrow functions*
+-> a shorter way of writing function expressions
+
+
+*task on functions*
+Create a new folder called MyTax and create 2 files ; 
+1.index.html
+2.tax.js
+-> link the two files and do question 15 -20 in the link on slide 83 using functions
+
 
 
 
