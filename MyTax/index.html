@@ -1,35 +1,165 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Salary Calculator</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Salary Calculator</title>
   <style>
-    body { font-family: Arial, sans-serif; max-width: 520px; margin: 30px auto; padding: 0 16px; }
-    h1 { color: #6A4C93; }
-    label { display: block; margin-top: 12px; font-weight: bold; }
-    input { width: 100%; padding: 8px; margin-top: 4px; box-sizing: border-box; }
-    button { margin-top: 16px; padding: 10px 18px; background: #0F8B8D; color: white; border: none; border-radius: 6px; cursor: pointer; }
-    table { width: 100%; border-collapse: collapse; margin-top: 20px; }
-    td { padding: 8px; border-bottom: 1px solid #ddd; }
-    td:last-child { text-align: right; }
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: "Segoe UI", Arial, sans-serif;
+      color: #2b2b3a;
+      background: linear-gradient(160deg, #f3eefb 0%, #e6f5f5 100%);
+      padding: 24px 16px;
+    }
+
+    .card {
+      max-width: 520px;
+      margin: 0 auto;
+      background: #ffffff;
+      border-radius: 16px;
+      box-shadow: 0 10px 30px rgba(106, 76, 147, 0.15);
+      overflow: hidden;
+    }
+
+    .card-header {
+      background: linear-gradient(135deg, #6A4C93, #0F8B8D);
+      color: #ffffff;
+      padding: 24px;
+    }
+
+    .card-header h1 { margin: 0; font-size: 1.6rem; }
+    .card-header p { margin: 6px 0 0; opacity: 0.9; font-size: 0.95rem; }
+
+    .card-body { padding: 24px; }
+
+    label {
+      display: block;
+      margin-top: 16px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      color: #6A4C93;
+    }
+
+    label:first-child { margin-top: 0; }
+
+    .field { position: relative; margin-top: 6px; }
+
+    .field span {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #888;
+      font-size: 0.9rem;
+      pointer-events: none;
+    }
+
+    input {
+      width: 100%;
+      padding: 12px 12px 12px 48px;
+      border: 2px solid #e2dcee;
+      border-radius: 10px;
+      font-size: 1rem;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    input:focus {
+      outline: none;
+      border-color: #0F8B8D;
+      box-shadow: 0 0 0 3px rgba(15, 139, 141, 0.2);
+    }
+
+    .buttons { display: flex; gap: 10px; margin-top: 20px; }
+
+    button {
+      flex: 1;
+      padding: 12px;
+      border: none;
+      border-radius: 10px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.1s, background 0.2s;
+    }
+
+    button:active { transform: scale(0.98); }
+
+    .primary { background: #0F8B8D; color: #ffffff; }
+    .primary:hover { background: #0b6f71; }
+
+    .secondary { background: #efeaf7; color: #6A4C93; flex: 0 0 110px; }
+    .secondary:hover { background: #e2dcee; }
+
+    /* Results table (filled in by tax.js) */
+    #output { margin-top: 24px; }
+
+    #output table {
+      width: 100%;
+      border-collapse: collapse;
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    #output td { padding: 12px 14px; border-bottom: 1px solid #eee; }
+    #output td:last-child { text-align: right; font-variant-numeric: tabular-nums; }
+    #output tr:nth-child(even) { background: #faf8fd; }
+
+    /* Net salary row (the last one) stands out */
+    #output tr:last-child td {
+      background: #6A4C93;
+      color: #ffffff;
+      font-size: 1.1rem;
+      border-bottom: none;
+    }
+
+    #output p { color: #b00020; margin: 0; }
+
+    .note {
+      margin-top: 20px;
+      font-size: 0.8rem;
+      color: #777;
+      text-align: center;
+    }
   </style>
 </head>
 <body>
-  <h1>Salary Calculator</h1>
+  <div class="card">
+    <div class="card-header">
+      <h1>Salary Calculator</h1>
+      <p>Enter your pay to see your deductions and net salary.</p>
+    </div>
 
-  <label for="basic">Basic salary (KES)</label>
-  <input type="number" id="basic">
+    <div class="card-body">
+      <label for="basic">Basic salary</label>
+      <div class="field">
+        <span>KES</span>
+        <input type="number" id="basic" placeholder="e.g. 50000" min="0">
+      </div>
 
-  <label for="benefits">Benefits (KES)</label>
-  <input type="number" id="benefits" value="0">
+      <label for="benefits">Benefits</label>
+      <div class="field">
+        <span>KES</span>
+        <input type="number" id="benefits" value="0" min="0">
+      </div>
 
-  <button onclick="calculate()">Calculate</button>
+      <div class="buttons">
+        <button class="primary" onclick="calculate()">Calculate</button>
+        <button class="secondary" onclick="resetForm()">Reset</button>
+      </div>
 
-  <div id="output"></div>
+      <div id="output"></div>
+
+      <p class="note">Deductions: NHIF, NSSF, NHDF (housing levy) and PAYE.</p>
+    </div>
+  </div>
 
   <script src="tax.js"></script>
-</body>
-
-</html>
+  <script>
+    // Clear the form and the results
+    function resetForm() {
+      document.getElementById("basic").value = ""
+      document.getElementById("benefits").va
