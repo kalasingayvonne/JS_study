@@ -302,6 +302,46 @@ Write a js program that checks if a variable student_score is greater than 90. I
 *return* -> returns the intended result and signifies the end of a function
 *arrow functions*
 -> a shorter way of writing function expressions
+**INTRODUCTION TO FORM INPUT** 
+
+--> JS core functions:
+1. User interactivity 
+   -> ability of a user to perform an action when using an application
+   -> e.g. click, scroll, submit forms, hover, copy, cut , paste, zoom
+   -> all these actions performed by a user are called *events*
+2. Reactivity
+   -> ability to automatically load data without a manual refresh
+   -> social media
+
+   *workflow*
+1. Provide a user with a form to fill basic salary and benefits 
+2. User will submit the form
+3. JS waits for an event to occur (the event is form submission) and picks basic and benefits from the form
+3. JS waits for an event to occur (the event is form submission) and is triggered to extract basic salary and benefits values from the form
+4. JS is triggered to do all tax computations e.g gross salary , nhif, nssf, nhdf, taxable income, payee and net pay 
+5. JS gives back the output to html to display in a table 
+
+@@ -23,4 +23,37 @@
+*document.getElementByID()* -> a function used to target a HTML element by its unique id attribute 
+document.getElementByID('test') 
+
+*addEventListener()* -> a function that enables JS to listen for events
+*addEventListener()* -> a function that enables JS to listen for events
+
+*document.getElementByID().value*  -> used to extract / pass values coming to / from form inputs or form elements
+    -> used only with forms
+*document.getElementByID().innerHTML* -> used to extract / pass values to / from any other HTML element apart from a form 
+
+
+document.getElementByID('basic_salary') -> JS has access to an element with the id basic_salary
+document.getElementByID('basic_salary').value -> JS has access to an element with the id basic_salary and can extract whatever value is filled from that form input
+
+| 100000 |
+
+*event.preventDefault()* -> a function meant to prevent the default behaviour of the browser after 
+an event occurs
+-> The default behaviour of the browser after an event occurs is to refresh
+-> so event.preventDefault() prevents the page from refreshing after form submission 
 
 
 
