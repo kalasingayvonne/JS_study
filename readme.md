@@ -276,21 +276,32 @@ e.g pops = { “0-50m” : 216, “51-100m” : 16, ” >100m” : 13 }
 5.Better scaling
 @@ -318,4 +318,15 @@
 
-*Functions Task*
-on slide 83 -> intermediate questions
-do the following: 1,2,4,7 -> using functions
-do the following: 1,2,4,7 -> using functions
+3. Syntax of a function in JS -> to create a function in JS , we use the function keyword
+
+ function function_name(){
+     //block of code to be executed -> func body
+ }
+4. Parts of a function -> function definition : function keyword + function name + possible parameters e.g. function sum_numbers(), function sum_numbers(x,y)
+
+-> function body : the code / task to be executed by the function
+
+-> function call : calling a function by its name for it to execute its task(whatever is found in the
+        func body)
+5. How to make functions reusable ->To make a function reusable, we use parameters and arguments -> parameters: temporary / placeholder variables that make a function resuable _ passed in the func definition -> arguments : the actual values passed in place of parameters -> passed in the func call -> N/B: The no and order of parameters must match the no and order of arguments
+
+6. Scope. -> Determines where a variable is accessible in a program -> Two types of scope
+
+Global Scope -> Contains global variables and data -> Variables in the global scope are accessible anywhere in the program
+Local / Block scope -> contains local variables and data -> Local variables are only accessible in their defined scopes
+7. return -> a keyword used with functions to return a value and signify the end of a function -> once a value is returned , the function terminates at that point -> conventionally used in place of console.log() with functions
+
+TASK -> Intermediate tasks on slide 83 -> Do question: 3,4,5,7,10
+
+Write a js program that checks if a variable student_score is greater than 90. If true, check if the attendance is greater than 80. If both conditions are true, display"Excellent student", otherwise display "Good score, but attendance needs improvement"
 
 *return* -> returns the intended result and signifies the end of a function
 *arrow functions*
 -> a shorter way of writing function expressions
-
-
-*task on functions*
-Create a new folder called MyTax and create 2 files ; 
-1.index.html
-2.tax.js
--> link the two files and do question 15 -20 in the link on slide 83 using functions
 
 
 
